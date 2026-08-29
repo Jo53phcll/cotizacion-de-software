@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/src/assets/images/logo 3.jfif" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JCSOFT - Plataforma de Cotización Automatizada</title>
+    <!-- Tailwind / Flowbite CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet" />
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100">
+
+    <!-- ==================== MENÚ DE NAVEGACIÓN (FLOWBITE) ==================== -->
+    <nav class="bg-white border-b border-gray-200 dark:bg-gray-800 dark:border-gray-700 fixed w-full z-50 top-0 start-0">
+        <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+            <a href="index.html" class="flex items-center space-x-3 rtl:space-x-reverse">
+                <span class="self-center text-2xl font-bold whitespace-nowrap text-blue-600 dark:text-blue-500">JCSoft</span>
+            </a>
+            <button data-collapse-toggle="navbar-default" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600" aria-controls="navbar-default" aria-expanded="false">
+                <span class="sr-only">Abrir menú principal</span>
+                <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 14">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1h15M1 7h15M1 13h15"/>
+                </svg>
+            </button>
+            <div class="hidden w-full md:block md:w-auto" id="navbar-default">
+                <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 border border-gray-100 rounded-lg bg-gray-50 md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-white dark:bg-gray-800 md:dark:bg-gray-800 dark:border-gray-700">
+                    <li><a href="index.html" class="block py-2 px-3 text-white bg-blue-700 rounded md:bg-transparent md:text-blue-700 md:p-0 dark:text-white md:dark:text-blue-500">Cotizador</a></li>
+                    <li><a href="/src/pages/servicios.html" class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500">Servicios</a></li>
+                    <li><a href="/src/pages/terminos.html" class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500">Términos</a></li>
+                    <li><a href="/src/pages/historial.html" class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500">Historial</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
+    <main class="max-w-4xl mx-auto pt-28 pb-16 px-4">
+        
+        <div class="text-center mb-10">
+            <h1 class="text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white">Plataforma de Cotización Automatizada</h1>
+            <p class="text-gray-500 dark:text-gray-400 mt-2">Configura alcances técnicos, modalidades de servicio y presupuestos comerciales.</p>
+        </div>
+
+        <form id="formCotizador" class="space-y-6">
+
+            <!-- 1. DATOS GENERALES DEL CLIENTE -->
+            <div class="p-6 bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
+                <h2 class="text-xl font-bold mb-4 text-blue-600 dark:text-blue-400">1. Información Comercial del Cliente</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Nombre del Cliente / Representante</label>
+                        <input type="text" id="nombreCliente" required class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white" placeholder="Ej. María Fernanda Gómez">
+                    </div>
+                    <div>
+                        <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Razón Social / Empresa</label>
+                        <input type="text" id="razonSocial" required class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white" placeholder="Ej. Soluciones Educativas Cia. Ltda.">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Modelo de Negocio (Sector)</label>
+                        <select id="modeloNegocio" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+                            <option value="educacion">Educación y Academia (Plataformas de cursos, colegios, institutos)</option>
+                            <option value="alimentacion">Alimentación y Gastronomía (Restaurantes, pedidos online)</option>
+                            <option value="salud">Salud y Farmacia (Clínicas, consultorios, gestión de citas)</option>
+                            <option value="ecommerce">Comercio Electrónico / Retail (Venta de productos físicos o digitales)</option>
+                            <option value="servicios">Servicios Profesionales (Consultorías, agencias, portafolios)</option>
+                            <option value="otro">Otro sector específico</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. MODALIDAD Y ALCANCE DEL PRODUCTO -->
+            <div class="p-6 bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
+                <h2 class="text-xl font-bold mb-4 text-blue-600 dark:text-blue-400">2. Modalidad y Tipo de Producto</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                    <div>
+                        <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Modalidad del Servicio</label>
+                        <select id="modalidadServicio" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+                            <option value="desarrollo">Desarrollo Completo</option>
+                            <option value="asesoramiento">Asesoramiento Técnico</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Tipo de Producto</label>
+                        <select id="tipoProducto" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+                            <option value="landing">Landing Page / Informativo</option>
+                            <option value="web">Página Web Corporativa</option>
+                            <option value="software">Software a Medida</option>
+                            <option value="ecommerce_prod">Plataforma E-commerce</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Horas Estimadas</label>
+                        <input type="number" id="horas" value="10" min="1" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Contexto y Requerimiento Específico del Cliente</label>
+                        <textarea id="requerimiento" rows="3" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white" placeholder="Explique detalladamente qué problema busca resolver el cliente..."></textarea>
+                    </div>
+                    <div>
+                        <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Propuesta de Solución Técnica Inicial</label>
+                        <textarea id="propuesta" rows="3" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white" placeholder="Estrategia o arquitectura preliminar..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. ARQUITECTURA TECNOLÓGICA -->
+            <div class="p-6 bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
+                <h2 class="text-xl font-bold mb-4 text-blue-600 dark:text-blue-400">3. Arquitectura y Stack Tecnológico</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Frontend (Interfaz de Usuario)</label>
+                        <select id="techFrontend" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+                            <option value="html">HTML / CSS / JavaScript Estándar</option>
+                            <option value="tailwind" selected>Tailwind CSS / Flowbite UI</option>
+                            <option value="react">Framework Avanzado (React / Vue)</option>
+                            <option value="ninguno">No aplica / Solo Asesoría</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Backend (Lógica del Servidor)</label>
+                        <select id="techBackend" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+                            <option value="none">Sin Backend (Sitio estático)</option>
+                            <option value="node">Node.js / Express</option>
+                            <option value="php">PHP / Arquitectura MVC</option>
+                            <option value="python">Python / Flask o Django</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Base de Datos</label>
+                        <select id="techDatabase" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+                            <option value="none">Ninguna Base de Datos</option>
+                            <option value="mysql">MySQL (Relacional)</option>
+                            <option value="postgres">PostgreSQL</option>
+                            <option value="mongo">MongoDB (NoSQL)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Hosting y Despliegue</label>
+                        <select id="techHosting" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+                            <option value="cloud">Cloud Hosting Gratuito (Vercel / Netlify)</option>
+                            <option value="vps">Servidor VPS Privado / cPanel / AWS</option>
+                            <option value="local">Configuración en entorno local / Educativo</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. CICLO DE VIDA DEL SOFTWARE -->
+            <div class="p-6 bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
+                <h2 class="text-xl font-bold mb-2 text-blue-600 dark:text-blue-400">4. Fases Metodológicas Incluidas</h2>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">El modelo de cotización contempla de manera automática las siguientes etapas:</p>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-3 text-sm">
+                    <div class="p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border border-gray-200 dark:border-gray-600">1. Planificación y Análisis</div>
+                    <div class="p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border border-gray-200 dark:border-gray-600">2. Desarrollo y Diseño</div>
+                    <div class="p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border border-gray-200 dark:border-gray-600">3. Pruebas y Testing (QA)</div>
+                    <div class="p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border border-gray-200 dark:border-gray-600">4. Implementación (Deploy)</div>
+                    <div class="p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border border-gray-200 dark:border-gray-600 md:col-span-2">5. Mantenimiento y Soporte Inicial</div>
+                </div>
+            </div>
+
+            <!-- 5. PANEL DE RESULTADOS Y ACCIONES -->
+            <div class="p-6 bg-blue-50 border border-blue-200 rounded-lg shadow-inner dark:bg-gray-800 dark:border-blue-900 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div>
+                    <h3 class="text-lg font-bold text-gray-900 dark:text-white">Resumen de Cotización Comercial</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-300">Esfuerzo total estimado: <span id="lblHoras" class="font-bold text-blue-600">0</span> horas de trabajo</p>
+                    <p class="text-2xl font-extrabold text-blue-700 dark:text-blue-400 mt-1">Inversión Final: $<span id="lblTotal">0.00</span> USD</p>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <button type="button" id="btnGuardar" class="text-white bg-gray-700 hover:bg-gray-800 focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-gray-600 dark:hover:bg-gray-700 focus:outline-none">Guardar en Historial</button>
+                    <button type="button" id="btnPDF" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none">Generar Contrato PDF</button>
+                </div>
+            </div>
+
+        </form>
+    </main>
+
+    <!-- Script de Flowbite y Script de Cálculo -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
+    <script src="/src/js/calculo.js"></script>
+</body>
+</html>
