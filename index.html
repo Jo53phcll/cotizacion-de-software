@@ -5,12 +5,10 @@
     <link rel="icon" type="image/svg+xml" href="/src/assets/images/logo 3.jfif" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>JCSOFT - Plataforma de Cotización Automatizada</title>
-    <!-- Tailwind / Flowbite CSS -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet" />
 </head>
 <body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100">
 
-    <!-- ==================== MENÚ DE NAVEGACIÓN (FLOWBITE) ==================== -->
     <nav class="bg-white border-b border-gray-200 dark:bg-gray-800 dark:border-gray-700 fixed w-full z-50 top-0 start-0">
         <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
             <a href="index.html" class="flex items-center space-x-3 rtl:space-x-reverse">
@@ -33,7 +31,6 @@
         </div>
     </nav>
 
-    <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
     <main class="max-w-4xl mx-auto pt-28 pb-16 px-4">
         
         <div class="text-center mb-10">
@@ -43,7 +40,6 @@
 
         <form id="formCotizador" class="space-y-6">
 
-            <!-- 1. DATOS GENERALES DEL CLIENTE -->
             <div class="p-6 bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
                 <h2 class="text-xl font-bold mb-4 text-blue-600 dark:text-blue-400">1. Información Comercial del Cliente</h2>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -69,7 +65,7 @@
                 </div>
             </div>
 
-            <!-- 2. MODALIDAD Y ALCANCE DEL PRODUCTO -->
+            
             <div class="p-6 bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
                 <h2 class="text-xl font-bold mb-4 text-blue-600 dark:text-blue-400">2. Modalidad y Tipo de Producto</h2>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
@@ -106,7 +102,7 @@
                 </div>
             </div>
 
-            <!-- 3. ARQUITECTURA TECNOLÓGICA -->
+        
             <div class="p-6 bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
                 <h2 class="text-xl font-bold mb-4 text-blue-600 dark:text-blue-400">3. Arquitectura y Stack Tecnológico</h2>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -148,7 +144,7 @@
                 </div>
             </div>
 
-            <!-- 4. CICLO DE VIDA DEL SOFTWARE -->
+            
             <div class="p-6 bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
                 <h2 class="text-xl font-bold mb-2 text-blue-600 dark:text-blue-400">4. Fases Metodológicas Incluidas</h2>
                 <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">El modelo de cotización contempla de manera automática las siguientes etapas:</p>
@@ -161,7 +157,7 @@
                 </div>
             </div>
 
-            <!-- 5. PANEL DE RESULTADOS Y ACCIONES -->
+        
             <div class="p-6 bg-blue-50 border border-blue-200 rounded-lg shadow-inner dark:bg-gray-800 dark:border-blue-900 flex flex-col md:flex-row justify-between items-center gap-4">
                 <div>
                     <h3 class="text-lg font-bold text-gray-900 dark:text-white">Resumen de Cotización Comercial</h3>
@@ -177,7 +173,7 @@
         </form>
     </main>
 
-    <!-- Script de Flowbite y Script de Cálculo -->
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
     <script src="/src/js/calculo.js"></script>
 </body>

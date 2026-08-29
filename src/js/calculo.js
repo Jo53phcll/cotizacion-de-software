@@ -10,7 +10,6 @@ document.addEventListener("DOMContentLoaded", function() {
     const btnPDF = document.getElementById("btnPDF");
 
     function calcularPresupuesto() {
-        // 1. Horas base según el tipo de producto usando condicionales if / else if
         const tipoProducto = document.getElementById("tipoProducto").value;
         let horasBase = 0;
 
@@ -24,7 +23,6 @@ document.addEventListener("DOMContentLoaded", function() {
             horasBase = 50;
         }
 
-        // 2. Horas adicionales por Stack Tecnológico con condicionales sencillos
         const fe = document.getElementById("techFrontend").value;
         let horasFe = 0;
         if (fe === "tailwind") {
@@ -57,32 +55,26 @@ document.addEventListener("DOMContentLoaded", function() {
 
         let totalHoras = horasBase + horasFe + horasBe + horasDb + horasHosting;
 
-        // 3. Ajuste por Modalidad
         const modalidad = document.getElementById("modalidadServicio").value;
         if (modalidad === "asesoramiento") {
             totalHoras = Math.round(totalHoras * 0.5);
         }
 
-        // Operador aritmético de multiplicación para el precio total
         let totalPrecio = totalHoras * TARIFA_HORA;
 
-        // Mostrar en pantalla
         lblHoras.textContent = totalHoras;
         lblTotal.textContent = totalPrecio.toFixed(2);
 
         return { totalHoras, totalPrecio };
     }
 
-    // Escuchar cambios en el formulario
     if (form) {
         form.addEventListener("input", calcularPresupuesto);
         form.addEventListener("change", calcularPresupuesto);
     }
 
-    // Calcular al cargar la página
     calcularPresupuesto();
 
-    // Guardar en el LocalStorage
     if (btnGuardar) {
         btnGuardar.addEventListener("click", function() {
             let cliente = document.getElementById("nombreCliente").value;
@@ -116,7 +108,6 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 
-    // Botón para PDF / Impresión
     if (btnPDF) {
         btnPDF.addEventListener("click", function() {
             let cliente = document.getElementById("nombreCliente").value;
@@ -127,4 +118,47 @@ document.addEventListener("DOMContentLoaded", function() {
             window.print();
         });
     }
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+    const planGuardado = JSON.parse(localStorage.getItem('planSeleccionado'));
+    
+    let precioBase = 0;
+    
+    if (planGuardado) {
+        const campoPlan = document.getElementById('plan-nombre');
+        const campoPrecioBase = document.getElementById('precio-base');
+
+        if (campoPlan) campoPlan.value = planGuardado.nombre;
+        if (campoPrecioBase) campoPrecioBase.textContent = `$${planGuardado.precioBase}`;
+        
+        precioBase = Number(planGuardado.precioBase) || 0;
+    }
+
+    function calcularTotal() {
+        let total = precioBase;
+
+        const extras = document.querySelectorAll('.extra-checkbox:checked');
+        extras.forEach(extra => {
+            total += Number(extra.value) || 0;
+        });
+
+        const selectorUrgencia = document.getElementById('select-urgencia');
+        if (selectorUrgencia && selectorUrgencia.value === 'expres') {
+            total += 100;
+        }
+
+        const totalElemento = document.getElementById('monto-total');
+        if (totalElemento) {
+            totalElemento.textContent = `$${total.toFixed(2)}`;
+        }
+    }
+
+    const formulario = document.getElementById('formulario-cotizacion');
+    if (formulario) {
+        formulario.addEventListener('input', calcularTotal);
+        formulario.addEventListener('change', calcularTotal);
+    }
+
+    calcularTotal();
 });
